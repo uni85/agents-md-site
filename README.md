@@ -1,4 +1,4 @@
-# AGENTS.md: Course 2 local starter
+# AGENTS.md: Course 2 local starter 
 
 ![AGENTS.md logo](./public/og.png)
 
