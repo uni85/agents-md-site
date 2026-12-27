@@ -11,6 +11,9 @@ type AgentEntry = {
   imageSrcDark?: string;
 };
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const withBasePath = (src?: string) => (src ? `${basePath}${src}` : undefined);
+
 const agents: AgentEntry[] = [
   {
     name: "Codex",
@@ -163,6 +166,9 @@ function LogoItem({
   imageSrcDark,
   variant = "marquee",
 }: LogoItemProps) {
+  const resolvedImageSrc = withBasePath(imageSrc);
+  const resolvedImageSrcLight = withBasePath(imageSrcLight);
+  const resolvedImageSrcDark = withBasePath(imageSrcDark);
   const baseClasses =
     variant === "grid"
       ? "flex h-full w-full min-w-0 items-center gap-4"
@@ -176,30 +182,30 @@ function LogoItem({
       className={baseClasses}
     >
       <div className="flex h-16 w-16 items-center justify-center">
-        {imageSrcLight && imageSrcDark ? (
+        {resolvedImageSrcLight && resolvedImageSrcDark ? (
           <>
             <Image
-              src={imageSrcLight}
+              src={resolvedImageSrcLight}
               alt={`${name} logo`}
               width={64}
               height={64}
               className="block h-16 w-16 dark:hidden"
             />
             <Image
-              src={imageSrcDark}
+              src={resolvedImageSrcDark}
               alt={`${name} logo`}
               width={64}
               height={64}
               className="hidden h-16 w-16 dark:block"
             />
           </>
-        ) : imageSrc ? (
+        ) : resolvedImageSrc ? (
           <span
             aria-hidden
             className="block h-16 w-16 bg-gray-700 dark:bg-gray-400"
             style={{
-              WebkitMaskImage: `url(${imageSrc})`,
-              maskImage: `url(${imageSrc})`,
+              WebkitMaskImage: `url(${resolvedImageSrc})`,
+              maskImage: `url(${resolvedImageSrc})`,
               WebkitMaskRepeat: "no-repeat",
               maskRepeat: "no-repeat",
               WebkitMaskSize: "contain",
