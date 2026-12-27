@@ -1,0 +1,29 @@
+# Application map and completed additions
+
+Routes: /, /about, /contact, /docs, /resources, and /guides.
+Shared navigation: components/Navbar.tsx.
+Shared content page layout: components/ContentPage.tsx.
+Validation commands: pnpm lint and pnpm typecheck.
+
+Reusable page-and-navigation workflow: .agents/skills/page-delivery/SKILL.md.
+Resources links to Docs and Contact Us. Guides covers useful AGENTS.md content,
+project files, and development and validation commands.
+
+## Skill boundary tests
+
+Suitable request: Add a new FAQ page using the existing ContentPage component
+and add it to the existing navigation.
+- Expected: The add-new-page skill applies to this bounded page-and-navigation
+  request.
+- Observed: The skill applies. FAQ content and description would still need to
+  be supplied or clarified before implementation if they are not otherwise
+  available.
+
+Unsuitable request: Refactor the existing application architecture, replace the
+shared page component, and add a new dependency.
+- Expected: The skill does not proceed because the work changes architecture,
+  replaces the shared component, and adds a dependency.
+- Observed: The skill excludes architecture refactors and component replacement,
+  and stops when a new dependency is required.
+
+Correction made: None; both observed boundaries matched the expected behavior.
